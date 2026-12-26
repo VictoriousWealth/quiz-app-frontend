@@ -81,6 +81,7 @@ verified API origin before `npm run build`. Deploy only `build/` with
 The checked-in `.env.production` selects practice mode and the Cloudflare
 API by default. For local testing use `.env.local` to override the API URL.
 The API scores answers using the saved answer key.
+The public interface describes practice mode without claiming AI generation.
 
 ---
 
