@@ -1,5 +1,9 @@
 # 🧠 Frontend – AI-Powered Quiz Web App
 
+[Try the practice demo](https://quiz-app-frontend.nick-efe-oni.dev/) | [API documentation](https://quiz-app-backend.nick-efe-oni.dev/docs)
+
+The hosted version uses local fill-in-the-blank generation, not Gemini. Use only fictional details and non-sensitive sample documents.
+
 This is the **React.js frontend** for the AI-powered quiz generation app. Users can sign up, upload documents, generate quizzes using AI, and review quiz results – all in a clean, responsive, and dark/light mode interface.
 
 ---
@@ -70,8 +74,13 @@ Authorization: Bearer <token>
 
 ## 🌍 Live App
 
-You can try the frontend live on Heroku here:
-👉 https://quiz-frontend-nick-b973ee3e10ba.herokuapp.com
+The former Heroku deployment was retired. For local development, start the
+FastAPI backend on port 8000. For production set `REACT_APP_API_URL` to the
+verified API origin before `npm run build`. Deploy only `build/` with
+`npx wrangler deploy` after testing sign-in and quiz submission.
+The checked-in `.env.production` selects practice mode and the Cloudflare
+API by default. For local testing use `.env.local` to override the API URL.
+The API scores answers using the saved answer key.
 
 ---
 

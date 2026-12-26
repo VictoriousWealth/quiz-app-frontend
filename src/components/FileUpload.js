@@ -28,7 +28,7 @@ const FileUpload = ({ darkMode }) => {
 
   const handleUpload = async () => {
     if (!file) return alert('Please select a file!');
-    console.log('Uploading file:', file.name);
+    if (file.size > 5 * 1024 * 1024) return alert('Please use a file under 5 MiB.');
     setLoading(true);
 
     const formData = new FormData();
@@ -59,7 +59,7 @@ const FileUpload = ({ darkMode }) => {
       }, 2000);
     } catch (error) {
       console.error('Upload failed:', error);
-      alert('Failed to generate quiz. Please try again.');
+      alert(error.response?.data?.detail || 'Failed to generate quiz. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -84,12 +84,17 @@ const FileUpload = ({ darkMode }) => {
           <Toast.Header>
             <strong className="me-auto">Quiz Ready!</strong>
           </Toast.Header>
-          <Toast.Body>Your AI-generated quiz has been created 🎉</Toast.Body>
+          <Toast.Body>Your quiz is ready.</Toast.Body>
         </Toast>
       </ToastContainer>
   
       <Card className={`p-4 ${darkMode ? 'bg-dark text-light border-light' : 'bg-light text-dark border-dark'}`}>
         <h2 className="mb-4">Upload a File to Generate Quiz</h2>
+        {process.env.REACT_APP_QUIZ_MODE === 'practice' && (
+          <p>Practice mode creates fill-in-the-blank questions without AI.
+            Use sample text with at least four distinct words of four or more letters.
+            Extracted text and results are stored. Do not upload personal or confidential information.</p>
+        )}
         <Form>
           <Form.Group controlId="formFile" className="mb-3">
             <Form.Label>Select a PDF, DOCX, or TXT file:</Form.Label>

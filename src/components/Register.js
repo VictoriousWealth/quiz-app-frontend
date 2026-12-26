@@ -41,6 +41,7 @@ function Register({ darkMode }) {
         <h3 className="card-title mb-4">Sign Up</h3>
         {error && <div className="alert alert-danger">{error}</div>}
         <form onSubmit={handleRegister}>
+          <p>Public demo: use fictional details and a unique test password.</p>
           <div className="mb-3">
             <label>Full Name</label>
             <input type="text" className="form-control" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
